@@ -45,12 +45,93 @@ There are no tests or linters. Verify changes in the browser at localhost:3000. 
 - One page per project with its own meta tags and JSON-LD.
 - `sitemap.xml`, `robots.txt`, and `llms.txt`.
 
-## Design tokens are duplicated
+## Design rules
 
-Colors are defined as CSS variables in `:root` at the top of `src/style.css` (`--bg`, `--ink`, `--muted`, `--hair`, `--line` blue, `--orange`, `--black`). The same values are repeated in two other places:
-- As RGB arrays in `src/main.js`: `BLUE`/`ORANGE` (~line 321) and `TOK` (~line 425), which holds the light/dark pairs for the `data-dark` section fades.
-- In the inline styles inside `vite.config.js` `page()`, and in `public/404.html`.
+Follow these in every session. If a request conflicts with them, say so before doing the work.
 
-A color change needs all of these updated.
+### Positioning
+- This is an all-around design portfolio focused on John as a designer. Brand strategy is one service, not the focus.
+- Distinkt is a main menu item and is treated differently from regular portfolio pieces (its own orange takeover stop, not a project card). Its job is to drive traffic to distinktai.com and show John's AI skills.
 
-Fonts: Bebas Neue Pro SemiExpanded is self-hosted in `public/fonts/` and loaded via `@font-face` in `style.css` and `vite.config.js`. Geist, Geist Mono and DM Serif Display load from Google Fonts in the `index.html` `<head>`. Type classes: `.d` (display), `.bb` (bold Bebas), `.mono` (labels), `.lede`.
+### Look and feel
+- Light-toned overall. Keep it that way unless John says otherwise. Dark moments (`data-dark` sections, menu, wipe transition) are accents.
+- The core concept is "The Line": a blue line that draws itself as you scroll, moving through 3D space. New sections and pages should work with it, not compete with it.
+- Main reference site: khanhnguyen.design.
+
+### Typography
+- Headlines: Bebas Neue Pro SemiExpanded Middle (`--display`, `public/fonts/bebas-neue-pro-semiexp-middle.woff2`), one weight only. Never add other weights of it.
+- No serif display type anywhere.
+- Body: Geist (Google Fonts), loaded in 300, 400 and 500.
+- Labels: Geist Mono (Google Fonts), loaded in 400 and 500.
+
+| Style | Font | Size | Line height | Notes |
+|---|---|---|---|---|
+| `body` | Geist | 16px | 1.55 | |
+| `.lede` | Geist | clamp(15px, 1.15vw, 18px) | 1.6 | max-width 34ch |
+| `.small` | Geist | 14px | 1.55 | color `--muted` |
+| `.mono` | Geist Mono | 11px | inherit | uppercase, .14em tracking, color `--muted` |
+| `.d` | Bebas Middle | set per element with clamp() | .86 | uppercase, no wrap, auto-shrunk to 90% of screen width by `layout()` |
+
+Open issues (do not copy these patterns):
+- Bebas Bold (`BebasProBold`, class `.bb` and `.dk-mine`) is still used in 9 places: hero name, About, Journey, What I do, Work, Contact and the Distinkt label. It is also preloaded in `index.html` and used in `vite.config.js` and `public/404.html`.
+- DM Serif Display (`--serif`) is used on the Distinkt headline (`.dk-h`) and loaded from Google Fonts in `index.html`.
+
+### Color
+Light (default):
+| Token | Hex | Use |
+|---|---|---|
+| `--bg` | #ECEAE2 | Page background, warm paper |
+| `--ink` | #121413 | Text, menu background |
+| `--muted` | #5E6360 | Labels, secondary text |
+| `--hair` | #D3D0C6 | Thin rules and borders |
+| `--line` | #2234E0 | The Line, focus outlines, accents |
+| `--orange` | #F47920 | Distinkt takeover panel, video progress |
+| `--black` | #0A0A0A | Distinkt text and button, wipe transition background |
+
+Dark sections (`data-dark`, faded in by `TOK` in `main.js`):
+| Token | Hex |
+|---|---|
+| bg | #0B0C0B |
+| ink | #F1F1EE |
+| muted | #9AA09C |
+| hair | #2C2F2D |
+| line | #7C8AFF |
+
+Other colors in use:
+| Hex | Use |
+|---|---|
+| #4B5CFF | Menu link hover |
+| #9AA09C | Menu labels, wipe label |
+| #DFDCD3 | Image placeholder behind About photo and project cards |
+| #F4F1EA | Cream text and controls on the Distinkt video bar and button |
+| #FFFFFF | Project view background |
+| #E4E4E1 | Project view rules |
+| #F4F4F2 | Project image placeholder |
+| #EFEFEC | Project video placeholder |
+| #F1F1EE | Wipe transition text |
+| #FFF6C9 / #FFD84D | Lightbulb glint in Journey |
+
+Colors should live in one place. **Not yet fixed:** they are repeated in four places, so a change must be made in all of them until this is cleaned up:
+1. `:root` in `src/style.css`, plus the `#proj` overrides
+2. `src/main.js`: `BLUE`/`ORANGE` (~line 321) and `TOK` (~line 425) as RGB arrays
+3. The inline `<style>` in `page()` in `vite.config.js`
+4. `public/404.html`
+
+### Motion
+- Motion and interactivity are a big part of the experience.
+- No bouncy, bendy or elastic motion, especially on images. Keep movement smooth and controlled (eased, no overshoot).
+- Always respect "reduce motion" settings with the existing flat fallback (`go3d` is false, no `.is3d` class). New sections must read well in flat mode too.
+
+### Images
+- Full-size project images (1900 to 2400px wide) are hosted on Cloudinary and listed in `src/data.js`. Use those, not local copies. Let `cld()`/`srcset()` in `main.js` handle sizing.
+- Keep projects in the live site's order unless John says otherwise: Siena, King Brothers Dairy, DLG, Alliance 180, Finishline, Auryon (the `order` array in `main.js`).
+
+### Copy
+These apply to site copy and override John's workspace writing rules where they differ:
+- No em dashes, ever.
+- No Oxford comma, to match the existing copy.
+- Keep it short and direct.
+
+### Process
+- Before any visual change, show John the result in the local preview (localhost:3000) before committing.
+- Never push without asking John first.
