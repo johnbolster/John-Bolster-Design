@@ -15,7 +15,7 @@ export const JB = {
   ],
   [
    "Awards",
-   "21"
+   "23"
   ]
  ],
  "services": [
