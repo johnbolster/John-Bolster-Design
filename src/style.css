@@ -372,5 +372,6 @@ a{color:inherit}
   #hud .lb,#hud .tk{display:none}
   #hud{right:14px}
   .ct-row{flex-direction:column;gap:12px}
+  .ct-foot{row-gap:10px}
   .pv-next .d{font-size:7vw}
 }
