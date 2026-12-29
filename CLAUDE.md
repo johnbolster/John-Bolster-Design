@@ -59,8 +59,10 @@ Follow these in every session. If a request conflicts with them, say so before d
 - Main reference site: khanhnguyen.design.
 
 ### Typography
-- Headlines: Bebas Neue Pro SemiExpanded Middle (`--display`, `public/fonts/bebas-neue-pro-semiexp-middle.woff2`), one weight only. Never add other weights of it.
-- No serif display type anywhere.
+- Headlines: Bebas Neue Pro SemiExpanded in two weights, Bold and Middle. The contrast between them is intentional. Never add other weights of it.
+  - Bold (`BebasProBold`, class `.bb`): the biggest headlines, such as the hero name, About, Journey, What I do, Work and Contact, plus the Distinkt label (`.dk-mine`) and headings on the generated pages and 404 page.
+  - Middle (`BebasPro`, `--display`, class `.d` without `.bb`): all other display type, such as the Journey years and email address.
+- No serif display type, except the Distinkt headline (`.dk-h`), which uses DM Serif Display (`--serif`, Google Fonts) to set it apart from the rest of the site. Do not use it anywhere else.
 - Body: Geist (Google Fonts), loaded in 300, 400 and 500.
 - Labels: Geist Mono (Google Fonts), loaded in 400 and 500.
 
@@ -70,11 +72,7 @@ Follow these in every session. If a request conflicts with them, say so before d
 | `.lede` | Geist | clamp(15px, 1.15vw, 18px) | 1.6 | max-width 34ch |
 | `.small` | Geist | 14px | 1.55 | color `--muted` |
 | `.mono` | Geist Mono | 11px | inherit | uppercase, .14em tracking, color `--muted` |
-| `.d` | Bebas Middle | set per element with clamp() | .86 | uppercase, no wrap, auto-shrunk to 90% of screen width by `layout()` |
-
-Open issues (do not copy these patterns):
-- Bebas Bold (`BebasProBold`, class `.bb` and `.dk-mine`) is still used in 9 places: hero name, About, Journey, What I do, Work, Contact and the Distinkt label. It is also preloaded in `index.html` and used in `vite.config.js` and `public/404.html`.
-- DM Serif Display (`--serif`) is used on the Distinkt headline (`.dk-h`) and loaded from Google Fonts in `index.html`.
+| `.d` | Bebas Middle (Bold with `.bb`) | set per element with clamp() | .86 | uppercase, no wrap, auto-shrunk to 90% of screen width by `layout()` |
 
 ### Color
 Light (default):
