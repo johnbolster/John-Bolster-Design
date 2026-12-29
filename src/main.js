@@ -8,6 +8,9 @@ inject();
 var JB = window.JB, D = document, root = D.documentElement;
 var $ = function(s,c){return (c||D).querySelector(s)}, $$ = function(s,c){return Array.prototype.slice.call((c||D).querySelectorAll(s))};
 
+// keep the copyright year current
+$$("[data-year]").forEach(function(e){ e.textContent = new Date().getFullYear() });
+
 
 /* Cloudinary: serve each image at the right size and format for the screen */
 function cld(u,w){ return u.indexOf("/upload/")<0 ? u : u.replace("/upload/","/upload/f_auto,q_auto,c_limit,w_"+w+"/") }

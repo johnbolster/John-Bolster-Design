@@ -68,7 +68,8 @@ footer{max-width:860px;margin:0 auto;padding:0 max(20px,4vw) 6vh;font:12px Geist
 </head><body>
 <header class="bar"><a href="/">John Bolster</a><nav><a href="/">Work</a><a href="/services">Services</a><a href="/faq">FAQ</a><a href="mailto:${INTRO.email}">Contact</a></nav></header>
 <main>${body}</main>
-<footer><a href="/saratoga-springs-brand-designer">${esc(INTRO.location)}</a><a href="/freelance-brand-designer">Remote clients</a><a href="mailto:${INTRO.email}">${INTRO.email}</a><a href="https://www.linkedin.com/in/johnbolster/">LinkedIn</a><a href="https://www.instagram.com/johnbolster.design/">Instagram</a><span>© 2026 John Bolster Design</span></footer>
+<footer><a href="/saratoga-springs-brand-designer">${esc(INTRO.location)}</a><a href="/freelance-brand-designer">Remote clients</a><a href="mailto:${INTRO.email}">${INTRO.email}</a><a href="https://www.linkedin.com/in/johnbolster/">LinkedIn</a><a href="https://www.instagram.com/johnbolster.design/">Instagram</a><span>© <span data-year>${new Date().getFullYear()}</span> John Bolster Design</span></footer>
+<script>document.querySelector("[data-year]").textContent=new Date().getFullYear()</script>
 </body></html>`;
 }
 
