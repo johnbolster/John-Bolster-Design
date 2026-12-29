@@ -1,12 +1,8 @@
 {
   "redirects": [
     { "source": "/projects/saint", "destination": "/", "permanent": true },
-    { "source": "/projects/saint/", "destination": "/", "permanent": true }
-  ],
-  "rewrites": [
-    {
-      "source": "/projects/:slug",
-      "destination": "/index.html"
-    }
+    { "source": "/projects/saint/", "destination": "/", "permanent": true },
+    { "source": "/projects/natroba", "destination": "/", "permanent": true },
+    { "source": "/projects/natroba/", "destination": "/", "permanent": true }
   ]
 }

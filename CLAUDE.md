@@ -32,7 +32,7 @@ There are no tests or linters. Verify changes in the browser at localhost:3000. 
 **Generated content.** Not everything on the page is in `index.html`. main.js builds these from `src/data.js` at runtime:
 - The "What I do" service objects and star field, injected into `.svc-st`.
 - The project work stops, which replace the `#work-stops` placeholder. Project order is the hardcoded `order` slug array in main.js. Per-card layout comes from the `WL` array, which has 6 entries. The "Six projects" and "0N / 06" labels are hardcoded. Adding or removing a project means updating `data.js`, `order`, `WL`, and those labels.
-- The project detail overlay (`#proj`), with real URLs `/projects/<slug>` handled by the History API. `vercel.json` rewrites those URLs to `index.html` and redirects retired slugs.
+- The project detail overlay (`#proj`), with real URLs `/projects/<slug>` handled by the History API. In production each one is served from its own generated page (see the SEO pages below), so unknown slugs get `public/404.html`. `vercel.json` redirects retired slugs.
 
 **Content sources.**
 - `src/data.js` (`JB`): stats, services, and projects (slug, copy, `seoTitle`/`seoDescription`, `cover`, `images`). Project images are Cloudinary URLs. `cld()` in main.js inserts size and format transforms after `/upload/`.
