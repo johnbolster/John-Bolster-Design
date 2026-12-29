@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.johnbolster.design" }],
+      "destination": "https://johnbolster.design/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.johnbolster.design" }],
       "destination": "https://johnbolster.design/:path*",
