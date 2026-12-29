@@ -1,5 +1,11 @@
 {
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.johnbolster.design" }],
+      "destination": "https://johnbolster.design/:path*",
+      "permanent": true
+    },
     { "source": "/projects/saint", "destination": "/", "permanent": true },
     { "source": "/projects/saint/", "destination": "/", "permanent": true },
     { "source": "/projects/natroba", "destination": "/", "permanent": true },
